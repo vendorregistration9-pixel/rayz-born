@@ -21,8 +21,8 @@ export function ProductCard({ p, wished, compared, lowAt }: { p: CardProduct; wi
   return (
     <article className="group flex h-full flex-col">
       <div className="relative mb-3">
-        <Link href={href} tabIndex={-1} aria-hidden className="block overflow-hidden rounded-md border border-line bg-white">
-          <img src={p.images[0]} alt="" width={400} height={400} loading="lazy" className={`aspect-square w-full object-contain p-3 ${p.stock < 1 ? "opacity-45" : ""}`} />
+        <Link href={href} tabIndex={-1} aria-hidden className="block overflow-hidden plate rounded-md border-line lg:border">
+          <img src={p.images[0]} alt="" width={400} height={400} loading="lazy" className={`aspect-square w-full object-contain p-1 lg:p-3 ${p.stock < 1 ? "opacity-45" : ""}`} />
         </Link>
         <div className="pointer-events-none absolute top-2 left-2 flex flex-col items-start gap-1">
           {p.stock < 1 ? <span className="tag bg-white">Out of stock</span> : p.discount > 0 ? <span className="tag bg-ink text-white">{p.discount}% off</span> : p.isNew && <span className="tag bg-aqua">New</span>}
@@ -38,11 +38,11 @@ export function ProductCard({ p, wished, compared, lowAt }: { p: CardProduct; wi
       <div className="mt-1 mb-3"><Price price={p.price} mrp={p.mrp} /></div>
       <div className="mt-auto">
         {p.variants.length === 1 && p.stock > 0 ? (
-          <ActionButton action={() => addToCart(p.variants[0].id, 1)} link={{ href: "/cart", label: "View cart" }} className="btn btn-sm btn-line w-full">Add to cart</ActionButton>
+          <ActionButton action={() => addToCart(p.variants[0].id, 1)} link={{ href: "/cart", label: "View cart" }} className="btn btn-sm btn-line w-full max-lg:border-transparent max-lg:bg-mist">Add to cart</ActionButton>
         ) : p.stock > 0 ? (
-          <button type="button" onClick={show} className="btn btn-sm btn-line w-full">Choose options</button>
+          <button type="button" onClick={show} className="btn btn-sm btn-line w-full max-lg:border-transparent max-lg:bg-mist">Choose options</button>
         ) : (
-          <Link href={href} className="btn btn-sm w-full border border-line hover:bg-mist">View details</Link>
+          <Link href={href} className="btn btn-sm w-full border border-line hover:bg-mist max-lg:border-transparent">View details</Link>
         )}
       </div>
 
@@ -50,11 +50,11 @@ export function ProductCard({ p, wished, compared, lowAt }: { p: CardProduct; wi
         <dialog ref={dialog} aria-label={`Quick view: ${p.name}`} onClose={() => setOpen(false)} onClick={(e) => e.target === dialog.current && dialog.current?.close()} className="max-h-[92dvh] w-[min(56rem,calc(100vw-1.5rem))] overflow-y-auto rounded-md bg-white">
           <div className="grid gap-6 p-4 md:grid-cols-2 md:p-6">
             <div>
-              <img src={p.images[shot]} alt={p.name} className="aspect-square w-full rounded-md border border-line bg-white object-contain p-4 max-md:mx-auto max-md:max-w-64" />
+              <img src={p.images[shot]} alt={p.name} className="aspect-square w-full rounded-md border-line plate object-contain lg:border p-4 max-md:mx-auto max-md:max-w-64" />
               {p.images.length > 1 && (
                 <div className="mt-3 flex gap-2 max-md:justify-center">
                   {p.images.slice(0, 5).map((src, i) => (
-                    <button key={src} type="button" aria-label={`Show image ${i + 1}`} aria-pressed={i === shot} onClick={() => setShot(i)} className={`size-14 overflow-hidden rounded-[3px] border-2 ${i === shot ? "border-ink" : "border-transparent"}`}><img src={src} alt="" className="size-full bg-white object-contain" /></button>
+                    <button key={src} type="button" aria-label={`Show image ${i + 1}`} aria-pressed={i === shot} onClick={() => setShot(i)} className={`size-14 overflow-hidden rounded-[3px] border-2 ${i === shot ? "border-ink" : "border-transparent"}`}><img src={src} alt="" className="size-full plate object-contain" /></button>
                   ))}
                 </div>
               )}

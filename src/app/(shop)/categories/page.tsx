@@ -13,7 +13,7 @@ export default async function Categories() {
         {cats.map((c) => (
           <li key={c.id}>
             <Link href={`/shop?category=${c.slug}`} className="flex items-center gap-4 rounded-md border border-line p-3 hover:border-ink">
-              <img src={c.image || "/images/placeholder.svg"} alt="" className="size-24 rounded-full border border-line bg-white object-contain p-3" />
+              <img src={c.image || "/images/placeholder.svg"} alt="" className="size-24 rounded-full border-line plate object-contain lg:border p-3" />
               <span className="min-w-0"><span className="h3 block">{c.name}</span><span className="mt-1 block text-[0.95rem] text-soft">{c.description}</span><span className="mt-1 block text-sm">{c._count.products} products</span></span>
             </Link>
           </li>

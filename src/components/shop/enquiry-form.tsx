@@ -4,7 +4,7 @@ import { useState } from "react";
 import { sendEnquiry } from "@/app/actions/shop";
 import { ActionForm, Field, Submit, TextArea } from "@/components/form";
 
-export function EnquiryForm({ type, user }: { type: "CONTACT" | "BULK"; user: { name: string; email: string; phone: string } | null }) {
+export function EnquiryForm({ type, user, message }: { message?: string; type: "CONTACT" | "BULK"; user: { name: string; email: string; phone: string } | null }) {
   const [sent, setSent] = useState("");
   const bulk = type === "BULK";
   if (sent)
@@ -23,7 +23,7 @@ export function EnquiryForm({ type, user }: { type: "CONTACT" | "BULK"; user: { 
         <Field name="phone" label={bulk ? "Mobile number" : "Mobile number (optional)"} type="tel" autoComplete="tel" defaultValue={user?.phone} />
         {bulk && <Field name="company" label="Company or event" autoComplete="organization" />}
         {bulk && <Field name="quantity" label="Quantity (10 or more)" inputMode="numeric" />}
-        <TextArea name="message" label={bulk ? "What do you need, and by when?" : "Message"} rows={5} maxLength={2000} className="sm:col-span-2" />
+        <TextArea name="message" label={bulk ? "What do you need, and by when?" : "Message"} rows={5} maxLength={2000} defaultValue={message} className="sm:col-span-2" />
       </div>
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
       <Submit busy="Sending" className="btn btn-main mt-5">{bulk ? "Send enquiry" : "Send message"}</Submit>

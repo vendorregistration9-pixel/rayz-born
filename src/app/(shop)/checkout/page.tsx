@@ -26,7 +26,7 @@ export default async function Checkout() {
             <ul className="space-y-3">
               {cart.items.map((i) => (
                 <li key={i.id} className="flex items-center gap-3">
-                  <img src={i.image} alt="" className="size-14 rounded-[3px] border border-line bg-white object-contain p-1" />
+                  <img src={i.image} alt="" className="size-14 rounded-[3px] border-line plate object-contain lg:border p-1" />
                   <div className="min-w-0 flex-1 leading-snug"><p className="font-semibold">{i.name}</p><p className="text-sm text-soft">{i.variantName && `${i.variantName}, `}Qty {i.qty}</p></div>
                   <p className="font-semibold">{inr(i.line)}</p>
                 </li>

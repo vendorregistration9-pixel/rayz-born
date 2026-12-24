@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
   return { title: { default: `${s.brandName} | ${s.tagline}`, template: `%s | ${s.brandName}` }, description: s.metaDescription };
 }
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", colorScheme: "only light" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const s = await getSettings();

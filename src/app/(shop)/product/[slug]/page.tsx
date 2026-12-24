@@ -8,11 +8,13 @@ import { Gallery } from "@/components/shop/gallery";
 import { CompareButton, WishButton } from "@/components/shop/product-actions";
 import { ProductGrid } from "@/components/shop/product-grid";
 import { ReviewForm } from "@/components/shop/review-form";
+import { ShareButton } from "@/components/shop/share-button";
+import { TrackView } from "@/components/shop/track-view";
 import { Stars } from "@/components/ui";
 import { getUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { date, inr } from "@/lib/format";
-import { cardInclude, getCompareIds, getWishlistIds, toCard } from "@/lib/products";
+import { cardInclude, getCompareIds, getRecent, getWishlistIds, toCard } from "@/lib/products";
 import { getSettings } from "@/lib/settings";
 
 type P = { params: Promise<{ slug: string }> };
@@ -27,9 +29,10 @@ export default async function ProductPage({ params }: P) {
   const row = await load((await params).slug);
   if (!row) notFound();
   const p = toCard(row);
-  const [user, wish, compare, s, related] = await Promise.all([
+  const [user, wish, compare, s, related, recent] = await Promise.all([
     getUser(), getWishlistIds(), getCompareIds(), getSettings(),
     db.product.findMany({ where: { active: true, id: { not: p.id }, categoryId: row.categoryId }, include: cardInclude, take: 4, orderBy: { ratingAvg: "desc" } }),
+    getRecent(p.id),
   ]);
   const mine = user ? row.reviews.find((r) => r.userId === user.id) : undefined;
   const bought = new Set((await db.order.findMany({ where: { status: "Delivered", items: { some: { productId: p.id } } }, select: { userId: true } })).map((o) => o.userId));
@@ -51,6 +54,11 @@ export default async function ProductPage({ params }: P) {
           <div className="mt-3 flex flex-wrap gap-2">
             <WishButton id={p.id} on={wish.includes(p.id)} text className="btn btn-sm hover:bg-mist" />
             <CompareButton id={p.id} on={compare.includes(p.id)} text className="btn btn-sm hover:bg-mist" />
+            <ShareButton title={p.name} />
+          </div>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-md bg-mist p-4">
+            <p><span className="block font-bold">Need 10 or more?</span>Ask for a bulk price, with your logo if you like.</p>
+            <Link href={`/bulk-enquiry?product=${p.slug}`} className="btn btn-sm btn-main">Get a bulk quote</Link>
           </div>
           {details.length > 0 && (
             <div className="mt-6 border-t border-line pt-6">
@@ -93,6 +101,8 @@ export default async function ProductPage({ params }: P) {
       </section>
 
       {related.length > 0 && <section className="mt-20"><h2 className="h2 mb-7">More in {p.category}</h2><ProductGrid products={related.map(toCard)} row /></section>}
+      {recent.length > 0 && <section className="mt-20"><h2 className="h2 mb-7">Recently viewed</h2><ProductGrid products={recent} row /></section>}
+      <TrackView id={p.id} />
     </div>
   );
 }

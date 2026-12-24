@@ -23,7 +23,7 @@ export default async function CartPage() {
         <ul className="divide-y divide-line border-y border-line">
           {cart.items.map((i) => (
             <li key={i.id} className="flex gap-4 py-5">
-              <Link href={`/product/${i.slug}`} className="shrink-0"><img src={i.image} alt="" className="size-24 rounded-md border border-line bg-white object-contain p-1 sm:size-28" /></Link>
+              <Link href={`/product/${i.slug}`} className="shrink-0"><img src={i.image} alt="" className="size-24 rounded-md border-line plate object-contain lg:border p-1 sm:size-28" /></Link>
               <div className="min-w-0 flex-1">
                 <div className="flex justify-between gap-3">
                   <div>

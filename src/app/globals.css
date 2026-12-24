@@ -16,6 +16,8 @@
 }
 
 @layer base {
+  /* This design is light only. This tells phone browsers in dark mode not to recolour it. */
+  :root { color-scheme: only light; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body { @apply bg-white font-sans text-ink antialiased; line-height: 1.55; }
   h1, h2, h3 { text-wrap: balance; }
@@ -54,6 +56,10 @@
   .panel { @apply rounded-md border border-line bg-white p-4 md:p-6; }
 
   .tag { @apply inline-flex items-center rounded-[3px] px-2 py-0.5 text-[0.8rem] font-semibold whitespace-nowrap; }
+
+  /* White frame behind product photos. The white is a picture, because dark mode browsers
+     recolour plain white but leave pictures alone, so the photo and its frame always match. */
+  .plate { background: #fff url("/white.png"); }
 
   /* Swipe row: used by sliders on small screens */
   .swipe { @apply relative flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain; scrollbar-width: none; }

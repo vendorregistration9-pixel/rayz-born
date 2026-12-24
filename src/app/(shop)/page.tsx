@@ -4,7 +4,7 @@ import { HeroSlider } from "@/components/shop/hero-slider";
 import { ProductGrid } from "@/components/shop/product-grid";
 import type { HomeSection } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
-import { cardInclude, getCategories, toCard } from "@/lib/products";
+import { cardInclude, getCategories, getRecent, toCard } from "@/lib/products";
 
 function Head({ s }: { s: HomeSection }) {
   return (
@@ -30,7 +30,7 @@ async function Section({ s }: { s: HomeSection }) {
             {cats.map((c) => (
               <li key={c.id} className="w-[38%] shrink-0 snap-start md:w-[24%] lg:w-auto">
                 <Link href={`/shop?category=${c.slug}`} className="group block text-center">
-                  <img src={c.image || "/images/placeholder.svg"} alt="" width={400} height={400} loading="lazy" className="aspect-square w-full rounded-full border border-line bg-white object-contain p-[14%] ring-ink ring-offset-4 group-hover:ring-2" />
+                  <img src={c.image || "/images/placeholder.svg"} alt="" width={400} height={400} loading="lazy" className="aspect-square w-full rounded-full border-line plate object-contain lg:border p-[14%] ring-ink ring-offset-4 group-hover:ring-2" />
                   <span className="mt-4 block text-lg leading-tight font-semibold">{c.name}</span>
                   <span className="text-sm text-soft">{c._count.products} products</span>
                 </Link>
@@ -68,7 +68,7 @@ async function Section({ s }: { s: HomeSection }) {
     case "story":
       return (
         <section className="wrap grid items-center gap-8 md:grid-cols-2 lg:gap-16">
-          {s.image && <img src={s.image} alt="" width={1000} height={800} loading="lazy" className="max-h-[30rem] w-full rounded-md border border-line bg-white object-contain p-6" />}
+          {s.image && <img src={s.image} alt="" width={1000} height={800} loading="lazy" className="max-h-[30rem] w-full rounded-md border-line plate object-contain lg:border p-6" />}
           <div>
             <h2 className="h2 mb-4">{s.title}</h2>
             <p className="mb-6 max-w-xl text-lg">{s.subtitle}</p>
@@ -82,14 +82,17 @@ async function Section({ s }: { s: HomeSection }) {
 }
 
 export default async function Home() {
-  const [banners, sections] = await Promise.all([
+  const [banners, sections, recent] = await Promise.all([
     db.banner.findMany({ where: { active: true }, orderBy: [{ sort: "asc" }, { id: "asc" }] }),
     db.homeSection.findMany({ where: { enabled: true }, orderBy: { sort: "asc" } }),
+    getRecent(),
   ]);
   return (
     <>
       <HeroSlider slides={banners} />
-      <div className="space-y-16 pt-8 md:space-y-24 md:pt-10">{sections.map((s) => <Section key={s.key} s={s} />)}</div>
+      <div className="space-y-16 pt-8 md:space-y-24 md:pt-10">{sections.map((s) => <Section key={s.key} s={s} />)}
+        {recent.length > 0 && <section className="wrap"><h2 className="h2 mb-7">Recently viewed</h2><ProductGrid products={recent} row /></section>}
+      </div>
     </>
   );
 }

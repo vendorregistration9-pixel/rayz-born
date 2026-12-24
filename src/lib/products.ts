@@ -48,3 +48,12 @@ export async function refreshRating(productId: number) {
 
 /** The "On sale" links show only when something is discounted */
 export const hasSale = cache(async () => (await db.product.count({ where: { active: true, discount: { gt: 0 } } })) > 0);
+
+/** Products this visitor opened lately, newest first (saved in a cookie by TrackView) */
+export const getRecent = async (exceptId?: number) => {
+  const raw = (await cookies()).get("rb_recent")?.value ?? "";
+  const ids = [...new Set(raw.split(".").map(Number).filter((n) => Number.isInteger(n) && n > 0 && n !== exceptId))].slice(0, 4);
+  if (!ids.length) return [];
+  const rows = await db.product.findMany({ where: { id: { in: ids }, active: true }, include: cardInclude });
+  return ids.flatMap((id) => rows.filter((r) => r.id === id)).map(toCard);
+};

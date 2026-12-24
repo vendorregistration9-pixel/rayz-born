@@ -28,7 +28,7 @@ export function OrderItems({ items }: { items: OrderItem[] }) {
     <ul className="divide-y divide-line">
       {items.map((i) => (
         <li key={i.id} className="flex items-center gap-4 py-3 first:pt-0">
-          <img src={i.image || "/images/placeholder.svg"} alt="" className="size-16 rounded-[3px] border border-line bg-white object-contain p-1" />
+          <img src={i.image || "/images/placeholder.svg"} alt="" className="size-16 rounded-[3px] border border-line plate object-contain p-1" />
           <div className="min-w-0 flex-1"><p className="font-semibold">{i.name}</p><p className="text-sm text-soft">{i.variantName && `${i.variantName}, `}{i.qty} x {inr(i.price)}</p></div>
           <p className="font-semibold">{inr(i.price * i.qty)}</p>
         </li>

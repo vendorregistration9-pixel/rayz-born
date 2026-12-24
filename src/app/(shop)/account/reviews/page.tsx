@@ -19,7 +19,7 @@ export default async function MyReviews() {
       <ul className="divide-y divide-line border-y border-line">
         {list.map((r) => (
           <li key={r.id} className="flex gap-4 py-5">
-            <img src={parseImages(r.product.images)[0] ?? "/images/placeholder.svg"} alt="" className="size-20 rounded-md border border-line bg-white object-contain p-1" />
+            <img src={parseImages(r.product.images)[0] ?? "/images/placeholder.svg"} alt="" className="size-20 rounded-md border-line plate object-contain lg:border p-1" />
             <div className="min-w-0 flex-1">
               <p className="font-bold">{r.product.name}</p>
               <Stars value={r.rating} /> <p className="mt-1 font-semibold">{r.title}</p><p>{r.body}</p><p className="text-sm text-soft">{date(r.createdAt)}</p>

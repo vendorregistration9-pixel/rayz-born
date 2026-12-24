@@ -32,7 +32,7 @@ export const privacy: Page = {
     { heading: "What we collect", body: ["Your name, email, phone number and delivery addresses when you create an account or place an order. We also keep your order history, reviews, wishlist and any enquiry you send us."] },
     { heading: "How we use it", body: ["To deliver your orders, answer your questions and keep your account working. We do not sell your information."] },
     { heading: "Passwords and payments", body: ["Your password is stored in hashed form, so nobody at Rayz Born can read it. This website does not store card numbers, UPI PINs or bank details."] },
-    { heading: "Cookies", body: ["We use only the cookies needed to keep you logged in, remember your cart and remember the products you are comparing."] },
+    { heading: "Cookies", body: ["We use only the cookies needed to keep you logged in, remember your cart and remember the products you compare or viewed recently."] },
     { heading: "Your choices", body: ["You can edit your profile and addresses at any time from your account. To ask for a copy of your data or to have it deleted, write to us from the contact page."] },
   ],
 };

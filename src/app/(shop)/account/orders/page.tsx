@@ -18,7 +18,7 @@ export default async function Orders() {
         {list.map((o) => (
           <li key={o.id}>
             <Link href={`/account/orders/${o.number}`} className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-md border border-line p-4 hover:border-ink">
-              <span className="flex -space-x-3">{o.items.slice(0, 3).map((i) => <img key={i.id} src={i.image || "/images/placeholder.svg"} alt="" className="size-14 rounded-full border-2 border-white border border-line bg-white object-contain p-1" />)}</span>
+              <span className="flex -space-x-3">{o.items.slice(0, 3).map((i) => <img key={i.id} src={i.image || "/images/placeholder.svg"} alt="" className="size-14 rounded-full border-2 border-white border-line plate object-contain lg:border p-1" />)}</span>
               <span className="min-w-0 flex-1 basis-40"><span className="block font-bold">{o.number}</span><span className="text-sm text-soft">{date(o.createdAt)}, {o.items.reduce((t, i) => t + i.qty, 0)} items</span></span>
               <span className="font-bold">{inr(o.total)}</span>
               <StatusTag value={o.status} />

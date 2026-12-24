@@ -50,7 +50,7 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
                   <Link href={s.link} className={`btn ${t.btn} px-7`}>{s.buttonText}</Link>
                 </div>
                 {s.image && (
-                  <div className="mx-auto flex aspect-square w-60 items-center justify-center overflow-hidden rounded-full bg-white md:w-full md:max-w-[29rem]">
+                  <div className="mx-auto flex aspect-square w-60 items-center justify-center plate overflow-hidden rounded-full md:w-full md:max-w-[29rem]">
                     <img src={s.image} alt="" width={800} height={800} className="size-[72%] object-contain" />
                   </div>
                 )}
