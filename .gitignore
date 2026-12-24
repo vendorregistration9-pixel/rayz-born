@@ -1,0 +1,9 @@
+node_modules
+.next
+prisma/dev.db*
+storage/uploads/*
+!storage/uploads/.gitkeep
+next-env.d.ts
+*.tsbuildinfo
+.env*
+AGENTS.md

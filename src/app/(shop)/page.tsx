@@ -1,0 +1,95 @@
+import Link from "next/link";
+import { Countdown } from "@/components/shop/countdown";
+import { HeroSlider } from "@/components/shop/hero-slider";
+import { ProductGrid } from "@/components/shop/product-grid";
+import type { HomeSection } from "@/generated/prisma/client";
+import { db } from "@/lib/db";
+import { cardInclude, getCategories, toCard } from "@/lib/products";
+
+function Head({ s }: { s: HomeSection }) {
+  return (
+    <div className="mb-7 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+      <div>
+        <h2 className="h2">{s.title}</h2>
+        {s.subtitle && <p className="mt-2 text-lg text-soft">{s.subtitle}</p>}
+      </div>
+      {s.buttonText && s.link && <Link href={s.link} className="link py-1">{s.buttonText}</Link>}
+    </div>
+  );
+}
+
+async function Section({ s }: { s: HomeSection }) {
+  switch (s.key) {
+    case "categories": {
+      const cats = await getCategories();
+      if (!cats.length) return null;
+      return (
+        <section className="wrap">
+          <Head s={s} />
+          <ul className="swipe -mx-4 scroll-px-4 gap-4 px-4 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-6 lg:gap-6 lg:px-0">
+            {cats.map((c) => (
+              <li key={c.id} className="w-[38%] shrink-0 snap-start md:w-[24%] lg:w-auto">
+                <Link href={`/shop?category=${c.slug}`} className="group block text-center">
+                  <img src={c.image || "/images/placeholder.svg"} alt="" width={400} height={400} loading="lazy" className="aspect-square w-full rounded-full border border-line bg-white object-contain p-[14%] ring-ink ring-offset-4 group-hover:ring-2" />
+                  <span className="mt-4 block text-lg leading-tight font-semibold">{c.name}</span>
+                  <span className="text-sm text-soft">{c._count.products} products</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    }
+    case "new":
+    case "sale": {
+      const sale = s.key === "sale";
+      const rows = await db.product.findMany({
+        where: { active: true, ...(sale ? { discount: { gt: 0 } } : {}) }, include: cardInclude,
+        orderBy: sale ? [{ discount: "desc" }, { id: "asc" }] : [{ createdAt: "desc" }, { id: "desc" }], take: 8,
+      });
+      if (!rows.length) return null;
+      return <section className="wrap"><Head s={s} /><ProductGrid products={rows.map(toCard)} row /></section>;
+    }
+    case "offer":
+      if (s.endsAt && s.endsAt < new Date()) return null; // hides itself when the time is up
+      return (
+        <section className="on-ink bg-ink text-white">
+          <div className="wrap grid items-center gap-8 py-12 md:grid-cols-2 md:py-16">
+            <div>
+              <h2 className="display mb-3 text-[2.5rem] md:text-6xl">{s.title}</h2>
+              <p className="mb-6 max-w-md text-lg text-white/85">{s.subtitle}</p>
+              {s.endsAt && <Countdown endsAt={s.endsAt.toISOString()} />}
+              {s.buttonText && s.link && <Link href={s.link} className="btn btn-aqua mt-7 px-7">{s.buttonText}</Link>}
+            </div>
+            {s.image && <img src={s.image} alt="" width={1000} height={800} loading="lazy" className={`max-h-96 w-full object-contain max-md:order-first max-md:max-h-56 ${s.image.endsWith(".svg") ? "" : "rounded-md bg-white p-6"}`} />}
+          </div>
+        </section>
+      );
+    case "story":
+      return (
+        <section className="wrap grid items-center gap-8 md:grid-cols-2 lg:gap-16">
+          {s.image && <img src={s.image} alt="" width={1000} height={800} loading="lazy" className="max-h-[30rem] w-full rounded-md border border-line bg-white object-contain p-6" />}
+          <div>
+            <h2 className="h2 mb-4">{s.title}</h2>
+            <p className="mb-6 max-w-xl text-lg">{s.subtitle}</p>
+            {s.buttonText && s.link && <Link href={s.link} className="btn btn-line">{s.buttonText}</Link>}
+          </div>
+        </section>
+      );
+    default:
+      return null;
+  }
+}
+
+export default async function Home() {
+  const [banners, sections] = await Promise.all([
+    db.banner.findMany({ where: { active: true }, orderBy: [{ sort: "asc" }, { id: "asc" }] }),
+    db.homeSection.findMany({ where: { enabled: true }, orderBy: { sort: "asc" } }),
+  ]);
+  return (
+    <>
+      <HeroSlider slides={banners} />
+      <div className="space-y-16 pt-8 md:space-y-24 md:pt-10">{sections.map((s) => <Section key={s.key} s={s} />)}</div>
+    </>
+  );
+}

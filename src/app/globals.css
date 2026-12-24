@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+/* Brand colours come from the admin settings (see src/app/layout.tsx).
+   Everything else is mixed from those two, so changing them recolours the site. */
+@theme inline {
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --color-ink: var(--brand-ink);
+  --color-aqua: var(--brand-aqua);
+  --color-deep: color-mix(in oklab, var(--brand-ink) 88%, black);
+  --color-mist: color-mix(in oklab, var(--brand-aqua) 24%, white);
+  --color-line: color-mix(in oklab, var(--brand-ink) 16%, white);
+  --color-soft: color-mix(in oklab, var(--brand-ink) 76%, white);
+  --color-bad: #b3261e;
+  --color-good: #1c6b52;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white font-sans text-ink antialiased; line-height: 1.55; }
+  h1, h2, h3 { text-wrap: balance; }
+  button, summary, [type="checkbox"], [type="radio"], select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--brand-ink); outline-offset: 2px; }
+  .on-ink :focus-visible, .on-ink:focus-visible { outline-color: var(--brand-aqua); }
+  ::selection { background: var(--brand-aqua); color: var(--brand-ink); }
+  [type="checkbox"], [type="radio"] { accent-color: var(--brand-ink); width: 1.15rem; height: 1.15rem; flex: none; }
+  dialog { margin: auto; color: inherit; }
+  dialog::backdrop { background: color-mix(in srgb, var(--brand-ink) 55%, transparent); }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-10; }
+  /* Headings use the condensed width of the same typeface, echoing the logo lettering */
+  .display, .h1, .h2 { font-stretch: 78%; font-weight: 750; line-height: 1.04; letter-spacing: -0.012em; }
+  .h1 { @apply text-[2.5rem] md:text-[3.25rem]; }
+  .h2 { @apply text-[1.9rem] md:text-[2.4rem]; }
+  .h3 { font-stretch: 88%; @apply text-xl leading-tight font-bold; }
+
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[3px] px-5 py-2.5 text-center text-[0.95rem] leading-tight font-semibold transition-colors disabled:opacity-50; }
+  .btn-main { @apply bg-ink text-white hover:bg-deep; }
+  .btn-aqua { @apply bg-aqua text-ink hover:bg-white; }
+  .btn-line { @apply border border-ink bg-transparent text-ink hover:bg-ink hover:text-white; }
+  .btn-bad { @apply border border-bad text-bad hover:bg-bad hover:text-white; }
+  .btn-sm { @apply min-h-10 px-3.5 py-2 text-sm; }
+  .icon-btn { @apply inline-flex size-11 items-center justify-center rounded-[3px] hover:bg-mist; }
+  .link { @apply font-semibold underline decoration-aqua decoration-[3px] underline-offset-4 hover:decoration-ink; }
+
+  .label { @apply mb-1.5 block text-sm font-semibold; }
+  .input { @apply block min-h-11 w-full rounded-[3px] border border-line bg-white px-3 py-2 text-base text-ink placeholder:text-soft/70; border-color: color-mix(in oklab, var(--brand-ink) 45%, white); }
+  .input[aria-invalid="true"] { @apply border-bad; }
+  .hint { @apply mt-1 text-sm text-soft; }
+  .error { @apply mt-1 text-sm font-medium text-bad; }
+  .panel { @apply rounded-md border border-line bg-white p-4 md:p-6; }
+
+  .tag { @apply inline-flex items-center rounded-[3px] px-2 py-0.5 text-[0.8rem] font-semibold whitespace-nowrap; }
+
+  /* Swipe row: used by sliders on small screens */
+  .swipe { @apply relative flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain; scrollbar-width: none; }
+  .swipe::-webkit-scrollbar { display: none; }
+
+  /* Admin tables turn into cards on phones and small tablets */
+  .rtable { @apply w-full border-collapse text-left text-[0.95rem]; }
+  .rtable th { @apply border-b border-line px-3 py-3 text-sm font-semibold text-soft; }
+  .rtable td { @apply border-b border-line px-3 py-3 align-middle; }
+  .rtable tbody tr:last-child td { border-bottom: 0; }
+  @media (max-width: 1199px) {
+    .rtable, .rtable tbody { display: block; }
+    .rtable thead { display: none; }
+    .rtable tr { @apply mb-3 block rounded-md border border-line bg-white p-3; }
+    .rtable td { @apply flex items-center justify-between gap-4 border-0 px-0 py-1.5 text-right; }
+    .rtable td > * { min-width: 0; overflow-wrap: anywhere; }
+    .rtable td::before { content: attr(data-label); @apply shrink-0 text-left text-sm text-soft; }
+    .rtable td[data-label=""] { @apply justify-start text-left; }
+    .rtable td[data-label=""]::before { display: none; }
+  }
+}
+
+.slide-in { animation: slide-in 0.22s ease-out; }
+@keyframes slide-in { from { transform: translateX(-100%); } }
+.toast-in { animation: toast-in 0.2s ease-out; }
+@keyframes toast-in { from { transform: translateY(12px); opacity: 0; } }
+.skeleton { background: var(--color-mist); animation: pulse 1.4s ease-in-out infinite alternate; }
+@keyframes pulse { to { opacity: 0.45; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
