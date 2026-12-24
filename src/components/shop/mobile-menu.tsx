@@ -26,6 +26,8 @@ export function MobileMenu({ categories, user, sale }: { sale: boolean; categori
             {row("/shop", "Shop all")}
             {categories.map((c) => row(`/shop?category=${c.slug}`, c.name))}
             {sale && row("/shop?sale=1", "On sale")}
+            {row("/find-a-bag", "Find my bag")}
+            {row("/logo-preview", "See your logo on a bag")}
             {row("/bulk-enquiry", "Bulk orders")}
           </ul>
           <ul className="mt-6 space-y-1 text-soft">

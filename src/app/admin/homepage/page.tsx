@@ -6,7 +6,7 @@ import { requireAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { dateTime } from "@/lib/format";
 
-const names: Record<string, string> = { categories: "Popular categories", new: "New arrivals", sale: "On-sale products", offer: "Offer banner", story: "Brand story" };
+const names: Record<string, string> = { categories: "Popular categories", tools: "Logo preview and bag finder", new: "New arrivals", sale: "On-sale products", offer: "Offer banner", story: "Brand story" };
 const On = ({ on }: { on: boolean }) => <span className={`tag ${on ? "bg-aqua" : "border border-line"}`}>{on ? "Showing" : "Hidden"}</span>;
 
 export default async function Homepage() {

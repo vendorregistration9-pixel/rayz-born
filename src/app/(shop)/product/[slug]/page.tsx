@@ -6,6 +6,7 @@ import { ActionButton } from "@/components/action-button";
 import { BuyBox } from "@/components/shop/buy-box";
 import { Gallery } from "@/components/shop/gallery";
 import { CompareButton, WishButton } from "@/components/shop/product-actions";
+import { PackBag } from "@/components/shop/pack-bag";
 import { ProductGrid } from "@/components/shop/product-grid";
 import { ReviewForm } from "@/components/shop/review-form";
 import { ShareButton } from "@/components/shop/share-button";
@@ -14,7 +15,7 @@ import { Stars } from "@/components/ui";
 import { getUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { date, inr } from "@/lib/format";
-import { cardInclude, getCompareIds, getRecent, getWishlistIds, toCard } from "@/lib/products";
+import { cardInclude, getCompareIds, getLogoBags, getRecent, getWishlistIds, litresOf, toCard } from "@/lib/products";
 import { getSettings } from "@/lib/settings";
 
 type P = { params: Promise<{ slug: string }> };
@@ -29,13 +30,14 @@ export default async function ProductPage({ params }: P) {
   const row = await load((await params).slug);
   if (!row) notFound();
   const p = toCard(row);
-  const [user, wish, compare, s, related, recent] = await Promise.all([
+  const [user, wish, compare, s, related, recent, logoBags] = await Promise.all([
     getUser(), getWishlistIds(), getCompareIds(), getSettings(),
     db.product.findMany({ where: { active: true, id: { not: p.id }, categoryId: row.categoryId }, include: cardInclude, take: 4, orderBy: { ratingAvg: "desc" } }),
-    getRecent(p.id),
+    getRecent(p.id), getLogoBags(),
   ]);
   const mine = user ? row.reviews.find((r) => r.userId === user.id) : undefined;
   const bought = new Set((await db.order.findMany({ where: { status: "Delivered", items: { some: { productId: p.id } } }, select: { userId: true } })).map((o) => o.userId));
+  const litres = litresOf(row.details);
   const details = row.details.split("\n").filter(Boolean);
 
   return (
@@ -60,6 +62,7 @@ export default async function ProductPage({ params }: P) {
             <p><span className="block font-bold">Need 10 or more?</span>Ask for a bulk price, with your logo if you like.</p>
             <Link href={`/bulk-enquiry?product=${p.slug}`} className="btn btn-sm btn-main">Get a bulk quote</Link>
           </div>
+          {logoBags.some((b) => b.slug === p.slug) && <Link href={`/logo-preview?product=${p.slug}`} className="btn btn-line mt-3 w-full">See your logo on this bag</Link>}
           {details.length > 0 && (
             <div className="mt-6 border-t border-line pt-6">
               <h2 className="h3 mb-3">Details</h2>
@@ -72,6 +75,8 @@ export default async function ProductPage({ params }: P) {
           </div>
         </div>
       </div>
+
+      {litres >= 8 && <PackBag litres={litres} laptop={/laptop/i.test(row.name + row.description + row.details)} />}
 
       <section id="reviews" className="mt-20 scroll-mt-36 border-t border-line pt-12">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">

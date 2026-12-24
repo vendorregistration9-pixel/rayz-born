@@ -8,7 +8,7 @@ export async function Footer() {
   const social = ([["Instagram", s.instagram], ["Facebook", s.facebook], ["WhatsApp", s.whatsapp]] as const).filter(([, u]) => u);
   const cols: [string, [string, string][]][] = [
     ["Shop", [...cats.map((c): [string, string] => [c.name, `/shop?category=${c.slug}`]), ...(sale ? [["On sale", "/shop?sale=1"] as [string, string]] : [])]],
-    ["Help", [["Track your order", "/account/orders"], ["Returns and refunds", "/returns"], ["Contact", "/contact"], ["Bulk orders", "/bulk-enquiry"]]],
+    ["Help", [["Track your order", "/account/orders"], ["Returns and refunds", "/returns"], ["Contact", "/contact"], ["Bulk orders", "/bulk-enquiry"], ["Find my bag", "/find-a-bag"], ["See your logo on a bag", "/logo-preview"]]],
     ["Company", [["About", "/about"], ["Privacy policy", "/privacy"], ["Terms", "/terms"]]],
   ];
   return (

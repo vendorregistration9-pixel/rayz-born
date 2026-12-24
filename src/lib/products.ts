@@ -57,3 +57,15 @@ export const getRecent = async (exceptId?: number) => {
   const rows = await db.product.findMany({ where: { id: { in: ids }, active: true }, include: cardInclude });
   return ids.flatMap((id) => rows.filter((r) => r.id === id)).map(toCard);
 };
+
+/** Bags that can carry a printed or embroidered logo, for the logo preview */
+export const getLogoBags = cache(async () => {
+  const rows = await db.product.findMany({
+    where: { active: true, OR: [{ details: { contains: "logo" } }, { details: { contains: "embroidery" } }] },
+    select: { slug: true, name: true, images: true }, orderBy: { id: "asc" }, take: 20,
+  });
+  return rows.map((r) => ({ slug: r.slug, name: r.name, image: parseImages(r.images)[0] ?? "/images/placeholder.svg" }));
+});
+
+/** Litres from a detail line such as "Capacity: 20 to 30 L". Uses the smaller number. */
+export const litresOf = (details: string) => Number(/capacity:\s*(?:up to\s*)?(\d+)(?:\s*(?:to|-)\s*\d+)?\s*l\b/i.exec(details)?.[1] ?? 0);

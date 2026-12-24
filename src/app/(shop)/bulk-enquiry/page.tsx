@@ -5,9 +5,9 @@ import { db } from "@/lib/db";
 
 export const metadata: Metadata = { title: "Bulk orders" };
 
-export default async function Bulk({ searchParams }: { searchParams: Promise<{ product?: string }> }) {
+export default async function Bulk({ searchParams }: { searchParams: Promise<{ product?: string; logo?: string }> }) {
   const user = await getUser();
-  const { product } = await searchParams;
+  const { product, logo } = await searchParams;
   const p = typeof product === "string" ? await db.product.findFirst({ where: { slug: product, active: true }, select: { name: true } }) : null;
   return (
     <div className="wrap grid gap-10 pt-8 md:grid-cols-[1fr_1.3fr] md:pt-14 lg:gap-20">
@@ -17,7 +17,7 @@ export default async function Bulk({ searchParams }: { searchParams: Promise<{ p
         <h2 className="h3 mb-3">Helpful things to include</h2>
         <ul className="list-disc space-y-1.5 pl-5 text-soft marker:text-aqua"><li>Which bags you like</li><li>The date you need them by</li><li>Your budget per piece</li><li>Any logo, name or message to add</li></ul>
       </div>
-      <EnquiryForm type="BULK" user={user} message={p ? `I would like a bulk price for: ${p.name}.\n` : undefined} />
+      <EnquiryForm type="BULK" user={user} message={p ? `I would like a bulk price for: ${p.name}${logo ? ", with our logo printed on it" : ""}.\n` : undefined} />
     </div>
   );
 }

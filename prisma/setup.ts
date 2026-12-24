@@ -65,11 +65,12 @@ async function main() {
   await db.homeSection.createMany({
     data: [
       { key: "categories", title: "Shop by category", sort: 0 },
-      { key: "new", title: "New arrivals", buttonText: "See all products", link: "/shop", sort: 1 },
+      { key: "tools", title: "See your logo on a bag", subtitle: "Add your logo, place it on a real bag, and ask for a price.", sort: 1 },
+      { key: "new", title: "New arrivals", buttonText: "See all products", link: "/shop", sort: 2 },
       // Off until there is a real offer. Turn it on in Admin > Homepage.
-      { key: "offer", title: "Offer heading", subtitle: "Describe the offer here.", buttonText: "Shop the offer", link: "/shop?sale=1", enabled: false, sort: 2 },
-      { key: "sale", title: "On sale now", buttonText: "See all offers", link: "/shop?sale=1", sort: 3 },
-      { key: "story", title: "Making bags in Bengaluru since 2017", subtitle: "Rayz Born is the brand of Rayzborn Industries, a manufacturer and wholesaler in Bengaluru. We make laptop bags, school bags, trolley backpacks, duffles and more, and we can add your logo to many of them.", buttonText: "Read our story", link: "/about", image: pic("Laptop Backpack with Trolley"), sort: 4 },
+      { key: "offer", title: "Offer heading", subtitle: "Describe the offer here.", buttonText: "Shop the offer", link: "/shop?sale=1", enabled: false, sort: 3 },
+      { key: "sale", title: "On sale now", buttonText: "See all offers", link: "/shop?sale=1", sort: 4 },
+      { key: "story", title: "Making bags in Bengaluru since 2017", subtitle: "Rayz Born is the brand of Rayzborn Industries, a manufacturer and wholesaler in Bengaluru. We make laptop bags, school bags, trolley backpacks, duffles and more, and we can add your logo to many of them.", buttonText: "Read our story", link: "/about", image: pic("Laptop Backpack with Trolley"), sort: 5 },
     ],
   });
   console.log(`Done. ${n} products added.`);

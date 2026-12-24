@@ -4,7 +4,7 @@ import { HeroSlider } from "@/components/shop/hero-slider";
 import { ProductGrid } from "@/components/shop/product-grid";
 import type { HomeSection } from "@/generated/prisma/client";
 import { db } from "@/lib/db";
-import { cardInclude, getCategories, getRecent, toCard } from "@/lib/products";
+import { cardInclude, getCategories, getLogoBags, getRecent, toCard } from "@/lib/products";
 
 function Head({ s }: { s: HomeSection }) {
   return (
@@ -37,6 +37,30 @@ async function Section({ s }: { s: HomeSection }) {
               </li>
             ))}
           </ul>
+        </section>
+      );
+    }
+    case "tools": {
+      const bags = await getLogoBags();
+      return (
+        <section className="wrap grid gap-4 lg:grid-cols-[1.7fr_1fr]">
+          {bags[0] && (
+            <Link href="/logo-preview" className="group on-ink grid items-center gap-4 overflow-hidden rounded-md bg-ink p-6 text-white sm:grid-cols-[1fr_15rem] md:p-10">
+              <span>
+                <span className="display block text-4xl md:text-5xl">{s.title}</span>
+                <span className="mt-3 block max-w-sm text-lg text-white/85">{s.subtitle}</span>
+                <span className="btn btn-aqua mt-6">Try it now</span>
+              </span>
+              <span className="plate relative mx-auto block aspect-square w-52 rounded-full sm:w-60">
+                <img src={bags[0].image} alt="" loading="lazy" className="absolute inset-[15%] size-[70%] object-contain" />
+                <span aria-hidden className="absolute top-[58%] left-1/2 -translate-x-1/2 -rotate-3 rounded-[3px] bg-aqua px-3 py-1 font-bold whitespace-nowrap text-ink outline-1 outline-offset-4 outline-dashed outline-ink group-hover:rotate-0">Your logo</span>
+              </span>
+            </Link>
+          )}
+          <Link href="/find-a-bag" className="flex flex-col justify-between gap-8 rounded-md bg-aqua p-6 md:p-10">
+            <span><span className="display block text-4xl">Not sure which bag?</span><span className="mt-3 block text-lg">Answer a few quick questions and see what suits you.</span></span>
+            <span className="btn btn-main self-start">Find my bag</span>
+          </Link>
         </section>
       );
     }
